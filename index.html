@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Adjustable screen dimmer with beautiful wallpapers">
+    <title>Dimmer Wallpaper</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkRpbW1lciBXYWxscGFwZXIiLAogICJzaG9ydF9uYW1lIjogIkRpbW1lciIsCiAgImRlc2NyaXB0aW9uIjogIkFkanVzdGFibGUgc2NyZWVuIGRpbW1lciB3aXRoIGJlYXV0aWZ1bCB3YWxscGFwZXJzIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogImZ1bGxzY3JlZW4iLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwMDAwMDAiLAogICJ0aGVtZV9jb2xvciI6ICIjMDAwMDAwIiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBeE9USWdNVGt5SWo0OGNtVmpkQ0IzYVdSMGFEMGlNVGt5SWlCb1pXbG5hSFE5SWpFNU1pSWdabWxzYkQwaUl6QXdNREF3TUNJZ2NuZzlJalF3SWk4K1BHTnBjbU5zWlNCamVEMGlPVFlpSUdONVBTSTVOaUlnY2owaU16QWlJR1pwYkd3OUlpTm1abVptWm1ZaUx6NDhMMk4xY25abFBqd3ZjM1puUGc9PSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlqNDhjbVZqZENCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnWm1sc2JEMGlJekF3TURBd01DSWdjbmc5SWpFd01DSXZQanh6ZFdJZ1ptbHNiRDBpSXpJeU1qSXlNaUlnZDJsa2RHZzlJalV4TWlJZ2FHVnBaMmgwUFNJMU1USWlJSEo0UFNJeE1EQWlMejQ4WTJseVkyeGxJR040UFNJeU5UWWlJR041UFNJMU1UQWlJSEk5SWpFMU1DSWdabWxzYkQwaUkzUXlJR0E2TURBdUpTOCtQQzl6ZFdJK1BDOXpkbWMrIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        /* Background wallpaper layer */
+        #wallpaper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            transition: background 0.5s ease;
+        }
+
+        /* Gradient backgrounds */
+        .bg-gradient-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .bg-gradient-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .bg-gradient-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .bg-gradient-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .bg-gradient-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .bg-gradient-6 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .bg-gradient-7 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .bg-gradient-8 {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+        }
+
+        /* Dimmer overlay */
+        #dimmer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Controls container */
+        #controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        #controls.hidden {
+            transform: translateY(100%);
+        }
+
+        /* Slider container */
+        .slider-container {
+            margin-bottom: 20px;
+        }
+
+        .slider-label {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slider-value {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Custom slider */
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Background selector */
+        .bg-selector {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .bg-option {
+            min-width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .bg-option.active {
+            border-color: white;
+            transform: scale(1.1);
+        }
+
+        /* Toggle controls button */
+        #toggleBtn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 11;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #toggleBtn:active {
+            transform: scale(0.95);
+        }
+
+        /* Install prompt */
+        #installPrompt {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 12;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            display: none;
+            max-width: 90%;
+        }
+
+        #installPrompt.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .install-text {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .install-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .install-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .install-btn.primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .install-btn.primary:active {
+            background: #5568d3;
+        }
+
+        .install-btn.secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .install-btn.secondary:active {
+            background: #d0d0d0;
+        }
+
+        /* Info text */
+        .info-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Wallpaper background -->
+    <div id="wallpaper" class="bg-gradient-1"></div>
+    
+    <!-- Dimmer overlay -->
+    <div id="dimmer"></div>
+    
+    <!-- Toggle button -->
+    <button id="toggleBtn">⚙️</button>
+    
+    <!-- Install prompt -->
+    <div id="installPrompt">
+        <div class="install-text">Add Dimmer to your home screen for easy access!</div>
+        <div class="install-buttons">
+            <button class="install-btn primary" id="installBtn">Install</button>
+            <button class="install-btn secondary" id="dismissBtn">Later</button>
+        </div>
+    </div>
+    
+    <!-- Controls panel -->
+    <div id="controls">
+        <div class="slider-container">
+            <div class="slider-label">
+                <span>Dimming Level</span>
+                <span class="slider-value" id="dimValue">50%</span>
+            </div>
+            <input type="range" id="dimSlider" min="0" max="100" value="50">
+        </div>
+        
+        <div class="slider-label" style="margin-bottom: 10px;">
+            <span>Wallpaper Style</span>
+        </div>
+        <div class="bg-selector" id="bgSelector">
+            <!-- Background options will be populated by JavaScript -->
+        </div>
+        
+        <div class="info-text">
+            Tap the gear icon to show/hide controls • Tap screen to toggle controls
+        </div>
+    </div>
+
+    <script>
+        // State management (in-memory only, no localStorage)
+        let appState = {
+            dimLevel: 50,
+            selectedBg: 1,
+            controlsVisible: true
+        };
+
+        // DOM elements
+        const dimmer = document.getElementById('dimmer');
+        const dimSlider = document.getElementById('dimSlider');
+        const dimValue = document.getElementById('dimValue');
+        const wallpaper = document.getElementById('wallpaper');
+        const controls = document.getElementById('controls');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const bgSelector = document.getElementById('bgSelector');
+        const installPrompt = document.getElementById('installPrompt');
+        const installBtn = document.getElementById('installBtn');
+        const dismissBtn = document.getElementById('dismissBtn');
+
+        // Background gradients
+        const backgrounds = [
+            'bg-gradient-1',
+            'bg-gradient-2',
+            'bg-gradient-3',
+            'bg-gradient-4',
+            'bg-gradient-5',
+            'bg-gradient-6',
+            'bg-gradient-7',
+            'bg-gradient-8'
+        ];
+
+        // Initialize background selector
+        function initBackgroundSelector() {
+            bgSelector.innerHTML = '';
+            backgrounds.forEach((bg, index) => {
+                const option = document.createElement('div');
+                option.className = `bg-option ${bg} ${index === 0 ? 'active' : ''}`;
+                option.dataset.bgIndex = index;
+                option.addEventListener('click', () => selectBackground(index));
+                bgSelector.appendChild(option);
+            });
+        }
+
+        // Update dimmer opacity
+        function updateDimmer(value) {
+            const opacity = value / 100;
+            dimmer.style.backgroundColor = `rgba(0, 0, 0, ${opacity})`;
+            dimValue.textContent = `${value}%`;
+            appState.dimLevel = value;
+        }
+
+        // Select background
+        function selectBackground(index) {
+            // Remove all background classes
+            backgrounds.forEach(bg => wallpaper.classList.remove(bg));
+            
+            // Add selected background
+            wallpaper.classList.add(backgrounds[index]);
+            appState.selectedBg = index;
+            
+            // Update active state
+            document.querySelectorAll('.bg-option').forEach((option, i) => {
+                option.classList.toggle('active', i === index);
+            });
+        }
+
+        // Toggle controls visibility
+        function toggleControls() {
+            appState.controlsVisible = !appState.controlsVisible;
+            controls.classList.toggle('hidden', !appState.controlsVisible);
+            toggleBtn.style.opacity = appState.controlsVisible ? '1' : '0.5';
+        }
+
+        // Event listeners
+        dimSlider.addEventListener('input', (e) => {
+            updateDimmer(e.target.value);
+        });
+
+        toggleBtn.addEventListener('click', toggleControls);
+
+        // Tap anywhere on screen to toggle controls
+        document.addEventListener('click', (e) => {
+            if (!controls.contains(e.target) && e.target !== toggleBtn) {
+                toggleControls();
+            }
+        });
+
+        // PWA Installation
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install prompt after 3 seconds
+            setTimeout(() => {
+                installPrompt.classList.add('show');
+            }, 3000);
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`Install prompt outcome: ${outcome}`);
+                deferredPrompt = null;
+            }
+            installPrompt.classList.remove('show');
+        });
+
+        dismissBtn.addEventListener('click', () => {
+            installPrompt.classList.remove('show');
+        });
+
+        // Service Worker registration
+        if ('serviceWorker' in navigator) {
+            // Create a minimal service worker inline
+            const swCode = `
+                self.addEventListener('install', (e) => {
+                    self.skipWaiting();
+                });
+                
+                self.addEventListener('activate', (e) => {
+                    e.waitUntil(clients.claim());
+                });
+                
+                self.addEventListener('fetch', (e) => {
+                    e.respondWith(fetch(e.request));
+                });
+            `;
+            
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            
+            navigator.serviceWorker.register(swUrl).then(() => {
+                console.log('Service Worker registered');
+            }).catch((error) => {
+                console.log('Service Worker registration failed:', error);
+            });
+        }
+
+        // Prevent screen from sleeping (if supported)
+        let wakeLock = null;
+        async function requestWakeLock() {
+            if ('wakeLock' in navigator) {
+                try {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                    console.log('Wake Lock active');
+                } catch (err) {
+                    console.log('Wake Lock error:', err);
+                }
+            }
+        }
+
+        // Request wake lock on visibility change
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                requestWakeLock();
+            }
+        });
+
+        // Initialize app
+        function init() {
+            initBackgroundSelector();
+            updateDimmer(appState.dimLevel);
+            selectBackground(appState.selectedBg);
+            requestWakeLock();
+        }
+
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
